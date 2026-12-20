@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jadwal Umrah Ustadz Al Amiry</title>
+<meta name="claude:search" content="Jadwal perjalanan umroh 10 hari yang disusun rapi per hari, termasuk penerbangan dari Palembang dan hotel transit di Jakarta: Jakarta, Jeddah, Mekkah, Madinah, Al Ula, lalu pulang. Menampilkan rute bergambar, hitung mundur keberangkatan, jam penting dalam WIB dan WAS, serta tombol untuk memasukkan semua jam penting ke kalender iPhone dengan alarm. Mirip itinerary atau rundown perjalanan.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#14110d);--ink:light-dark(#1d1a16,#f5efe6);--mut:light-dark(#6d6457,#b9ad9c);--sand:light-dark(#e2c79d,#3a2f22);--teal:light-dark(#0f5257,#7fc8c9);--red:#c8102e;--card:light-dark(#fff,#1f1a14);--line:light-dark(#ece3d4,#3a3127)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.hero{background:var(--sand);padding:28px 0 24px}
+.hero h1{font-size:clamp(32px,6.5vw,50px)}
+.hero p{margin:8px 0 0;font-size:17px}
+.cd{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin-top:16px}
+.num{font-size:clamp(36px,8vw,56px);font-weight:700;color:var(--teal)}
+svg{display:block;width:100%;height:auto;margin-top:18px}
+.route text{font:600 19px Inter,sans-serif;fill:var(--ink)}
+.route .d{font-weight:400;fill:var(--mut);font-size:16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button{font:inherit;font-weight:600;min-height:44px;padding:10px 16px;border-radius:12px;border:0;cursor:pointer;background:var(--teal);color:var(--card)}
+button.sm{min-height:36px;padding:6px 12px;font-size:14px;background:transparent;color:var(--teal);border:1px solid var(--line)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#msg{font-size:14px;margin-top:8px;min-height:20px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0;position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
+nav a{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}
+nav a.now{background:var(--teal);color:var(--card);border-color:var(--teal)}
+main{padding:20px 0 48px}
+.day{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line);scroll-margin-top:64px}
+.day:first-child{border-top:0}
+.dn{text-align:center}
+.dn b{display:block;font:700 34px/1 Outfit,sans-serif;color:var(--teal)}
+.dn span{font-size:13px;color:var(--mut)}
+.day h3{font-size:22px}
+.place{font-size:14px;color:var(--mut);margin-top:2px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--sand);margin-left:6px;vertical-align:middle;font-family:Inter,sans-serif;font-weight:600}
+ul{list-style:none;margin:10px 0 0;padding:0}
+li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:7px 0}
+li time{font-weight:600;font-variant-numeric:tabular-nums}
+li time small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+li.key time{color:var(--red)}
+li.opt div{color:var(--teal)}
+.warn{margin-top:12px;background:var(--card);border-left:4px solid var(--red);border-radius:10px;padding:12px 14px}
+.warn h4{margin:0 0 6px;font-size:15px}
+.warn ul{margin:0}.warn li{display:list-item;list-style:disc;margin-left:18px;padding:2px 0}
+.meal{font-size:13px;color:var(--mut);margin-top:6px}
+.notes{background:var(--teal);color:#fff;padding:24px 0}
+.notes h2{font-size:24px;margin-bottom:8px}
+.notes ol{margin:0;padding-left:20px}
+.notes p{font-size:14px;opacity:.85;margin:12px 0 0}
+@media(max-width:520px){.day{grid-template-columns:52px minmax(0,1fr);gap:10px}.dn b{font-size:28px}li{grid-template-columns:60px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <h1>Umroh Plus Al Ula, 10 hari</h1>
+  <p><b>Diperbarui 18 Des: urutan berubah, Madinah dulu lalu Mekkah.</b><br>Mulai 17 Desember dari Palembang · umroh berangkat 19 Desember 2026 dengan Saudi Airlines · pulang 28 Desember 2026</p>
+  <div class="cd"><span class="num" id="cd">—</span><span id="cdl">menuju waktu kumpul di bandara</span></div>
+  <svg class="route" id="rt" viewBox="0 0 640 150" role="img" aria-label="Rute: Jakarta, Jeddah, Mekkah, Madinah dan Al Ula, Jeddah, Jakarta"></svg>
+  <div class="bar">
+    <button id="all" type="button">Masukkan semua jam penting ke Kalender iPhone</button>
+  </div>
+  <div id="msg" role="status"></div>
+</div></header>
+
+<nav class="wrap" id="nav" aria-label="Hari"></nav>
+<main class="wrap" id="days"></main>
+
+<section class="notes"><div class="wrap">
+  <h2>Catatan</h2>
+  <ol>
+    <li>B, L, D = makan pagi, makan siang, makan malam.</li>
+    <li>Sirah Nabawiyah hanya untuk jamaah yang mendaftar.</li>
+    <li>Jadwal bisa berubah sewaktu-waktu mengikuti kondisi lapangan.</li>
+  </ol>
+  <p>WIB = waktu Jakarta. WAS = waktu Arab Saudi, 4 jam lebih lambat dari WIB. Alarm di kalender mengikuti zona waktu iPhone, jadi tetap tepat saat Anda di Saudi.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// a: ISO instant with offset for calendar events; tz label shown; key = alarm item
+const W='+07:00',S='+03:00';
+const days=[
+ {n:-1,lab:'Pra',date:'Kamis, 17 Des',place:'Palembang → Jakarta',title:'Terbang ke Jakarta & menginap',items:[
+  {t:'12.05',z:'WIB',a:'2026-12-17T12:05'+W,txt:'Tiba di Bandara Sultan Mahmud Badaruddin II, Terminal 1 (disarankan 2 jam sebelum terbang)',key:1,al:[60]},
+  {t:'14.05',z:'WIB',a:'2026-12-17T14:05'+W,txt:'Take off Palembang ke Jakarta, Batik Air ID6871',key:1,al:[30]},
+  {t:'15.15',z:'WIB',a:'2026-12-17T15:15'+W,al:[0],txt:'Tiba di Bandara Soekarno-Hatta, Terminal 2D'},
+  {t:'Sore',z:'WIB',a:'2026-12-17T16:00'+W,txt:'Check-in Ibis Budget Jakarta Airport (bisa mulai jam 14.00). Jl. Raya Bandara Soekarno-Hatta, Rawa Bokor, Benda, Tangerang. Telp +62 21 29337888',key:1,al:[0]}]},
+ {n:0,date:'Jumat, 18 Des',place:'Hotel → Bandara Soekarno-Hatta',title:'Check-out & keberangkatan',items:[
+  {t:'Pagi',txt:'Sarapan di Ibis Budget (sudah termasuk)'},
+  {t:'12.00',z:'WIB',a:'2026-12-18T12:00'+W,txt:'Batas check-out hotel Ibis',key:1,al:[60]},
+  {t:'15.00',z:'WIB',a:'2026-12-18T15:00'+W,txt:'Daftar Raudhah di aplikasi Nusuk untuk kunjungan 20 Desember di Madinah (saran: segera, karena slot cepat penuh)',key:1,al:[0]},
+  {t:'20.00',z:'WIB',a:'2026-12-18T20:00'+W,txt:'Sudah tiba di Terminal 2F (Terminal Umrah), Gate 6, Bandara Soekarno-Hatta, memakai seragam & syal WIPA',key:1,al:[180,60]},
+  {t:'20.00–22.00',z:'WIB',txt:'Registrasi kehadiran. Serahkan koper bagasi (maks. 23 kg) ke tim WIPA, dipasang tag bagasi & tag bus. Tas kabin maks. 7 kg'},
+  {t:'22.00–23.00',z:'WIB',a:'2026-12-18T22:00'+W,al:[0],txt:'Pembagian ID card, paspor asli, boarding pass dan visa (tidak bisa diwakilkan, langsung cek kesesuaian data). Check-in & profiling Saudi Airlines, tunggu label bagasi & kabin, lalu briefing'},
+  {t:'23.00–00.00',z:'WIB',a:'2026-12-18T23:00'+W,al:[0],txt:'Bersama-sama ke imigrasi keberangkatan internasional, lalu ke ruang tunggu boarding'}],
+  warn:['Seragam: ikhwan kurta biru + syal WIPA, akhwat gamis syar\'i hitam + syal WIPA.','Koper bagasi maks. 23 kg. Tas/koper kabin maks. 7 kg, berisi perlengkapan selama perjalanan.','Gunting, silet dan benda tajam lain hanya boleh di koper bagasi.','Powerbank maks. 20.000 mAh dan wajib di tas kabin, tidak boleh di bagasi.','Jaga dokumen asli dari WIPA, terutama PASPOR.']},
+ {n:1,date:'Sabtu, 19 Des',place:'Jakarta → Jeddah → Madinah',title:'Terbang ke Madinah',items:[
+  {t:'00.35',z:'WIB',a:'2026-12-19T00:35'+W,txt:'Take off ke Jeddah, Saudi Airlines SV827',key:1,al:[60]},
+  {t:'06.30',z:'WAS',a:'2026-12-19T06:30'+S,txt:'Tiba di Jeddah. Imigrasi & bagasi sekitar 2–3 jam, lalu naik bus ke hotel Madinah, check-in, istirahat',key:1,al:[0]},
+  {t:'Setelah',txt:'Perbanyak ibadah mandiri di Masjid Nabawi'}],meal:1},
+ {n:2,date:'Minggu, 20 Des',place:'Madinah',title:'Raudhah & Masjid Nabawi',items:[
+  {t:'06.00',z:'WAS',a:'2026-12-20T06:00'+S,txt:'Hari ini kunjungan ke Raudhah. Cek jam slot di aplikasi Nusuk',key:1,al:[0]},
+  {t:'Sesuai Nusuk',txt:'Kunjungan ke Raudhah sesuai slot yang didapat di Nusuk'},
+  {t:'Bebas',txt:'Perbanyak ibadah di Masjid Nabawi'}],meal:1},
+ {n:3,date:'Senin, 21 Des',place:'Madinah',title:'City tour Madinah',items:[
+  {t:'07.30',z:'WAS',a:'2026-12-21T07:30'+S,txt:'Kumpul di lobby hotel',key:1,al:[60]},
+  {t:'08.00',z:'WAS',a:'2026-12-21T08:00'+S,al:[0],txt:'Naik bus city tour: Masjid Quba, Jabal Uhud, kebun kurma, Masjid Qiblatain'}],meal:1},
+ {n:4,date:'Selasa, 22 Des',place:'Madinah · Al Ula',title:'City tour Al Ula',items:[
+  {t:'06.30',z:'WAS',a:'2026-12-22T06:30'+S,txt:'Kumpul di lobby hotel',key:1,al:[60]},
+  {t:'07.00',z:'WAS',a:'2026-12-22T07:00'+S,al:[0],txt:'Naik bus city tour Al Ula',opt:1}]},
+ {n:5,date:'Rabu, 23 Des',place:'Madinah → Bir Ali → Mekkah',title:'Ihram & pindah ke Mekkah',items:[
+  {t:'06.00',z:'WAS',a:'2026-12-23T06:00'+S,txt:'Koper bagasi sudah dikeluarkan di luar kamar',key:1,al:[30]},
+  {t:'Pagi',txt:'Lakukan sunnah-sunnah ihram di hotel, sarapan, lalu bersiap berangkat ke Mekkah'},
+  {t:'14.00',z:'WAS',a:'2026-12-23T14:00'+S,txt:'Check-out hotel Madinah',key:1,al:[60]},
+  {t:'15.00',z:'WAS',a:'2026-12-23T15:00'+S,txt:'Berangkat ke Miqat Dzulhulaifah (Masjid Bir Ali), niat ihram, lalu lanjut ke Mekkah',key:1,al:[30]},
+  {t:'22.00',z:'WAS',a:'2026-12-23T22:00'+S,al:[0],txt:'Insya Allah tiba di Mekkah, check-in hotel dan makan malam. Tetap jaga larangan ihram'}],
+  warn:['Mulai dari Bir Ali Anda dalam keadaan ihram: jaga semua larangan ihram sampai tahallul.','Ikhwan: siapkan kain & sabuk ihram di tas yang dibawa ke bus, bukan di koper bagasi.'],meal:1},
+ {n:6,date:'Kamis, 24 Des',place:'Mekkah',title:'Umroh',items:[
+  {t:'00.10',z:'WAS',a:'2026-12-24T00:10'+S,txt:'Kumpul untuk melaksanakan umroh bersama Ustadz Pembimbing (jam tentatif)',key:1,al:[60]},
+  {t:'03.00',z:'WAS',a:'2026-12-24T03:00'+S,al:[0],txt:'Insya Allah umroh selesai, tahallul, kembali ke hotel untuk istirahat'},
+  {t:'Bebas',txt:'Perbanyak ibadah mandiri di Masjidil Haram'}],meal:1},
+ {n:7,date:'Jumat, 25 Des',place:'Mekkah',title:'Ibadah di Masjidil Haram',items:[
+  {t:'Bebas',txt:'Perbanyak ibadah mandiri di Masjidil Haram'},
+  {t:'Tentatif',txt:'Kajian Ustadz Pembimbing, jam menyesuaikan kondisi lapangan'}],meal:1},
+ {n:8,date:'Sabtu, 26 Des',place:'Mekkah',title:'City tour Makkah',items:[
+  {t:'07.00',z:'WAS',a:'2026-12-26T07:00'+S,txt:'Kumpul di lobby hotel',key:1,al:[60]},
+  {t:'Pagi',txt:'Ziarah tempat-tempat haji: Arafah (turun di Jabal Rahmah), Mina, Muzdalifah'},
+  {t:'Opsional',txt:'Paket Sirah Nabawiyah ke Thaif: Masjid Abdullah bin Abbas, Masjid Addas, Masjid Kuk, Masjid Qantara, kebun bunga & pabrik parfum, pasar buah Al Hada. Makan siang nasi mandi di Thaif, makan malam di hotel',opt:1},
+  {t:'Lainnya',txt:'Yang tidak ikut Sirah Nabawiyah: ibadah mandiri di Masjidil Haram'},
+  {t:'21.00',z:'WAS',a:'2026-12-26T21:00'+S,txt:'Sebelum tidur: koper diletakkan di depan pintu kamar (jam 21.00 hanya saran, jadwal menulis "sebelum tidur")',key:1,al:[0]}],meal:1},
+ {n:9,date:'Minggu, 27 Des',place:'Mekkah → Bandara Jeddah',title:'Terbang pulang',items:[
+  {t:'Pagi',txt:'Sarapan, lalu bersiap ke Bandara Jeddah'},
+  {t:'06.00',z:'WAS',a:'2026-12-27T06:00'+S,txt:'Sudah naik bus ke Bandara Jeddah',key:1,al:[60]},
+  {t:'08.00',z:'WAS',a:'2026-12-27T08:00'+S,al:[0],txt:'Tiba di Bandara Jeddah, check-in bagasi, boarding pass, imigrasi'},
+  {t:'13.05',z:'WAS',a:'2026-12-27T13:05'+S,txt:'Take off ke Jakarta, Saudi Airlines SV822',key:1,al:[60]}]},
+ {n:10,date:'Senin, 28 Des',place:'Jakarta',title:'Tiba di rumah',items:[
+  {t:'02.45',z:'WIB',a:'2026-12-28T02:45'+W,txt:'Tiba di Jakarta, ambil koper, pembagian air zamzam',key:1,al:[0]}]}
+];
+
+$('nav').innerHTML=days.map(d=>`<a href="#hari-${d.n}" data-n="${d.n}">${d.lab?esc(d.date.split(", ")[1]):"Hari "+d.n}</a>`).join('');
+$('days').innerHTML=days.map(d=>`<article class="day" id="hari-${d.n}">
+ <div class="dn"><b>${d.lab||d.n}</b><span>${esc(d.date.split(', ')[1])}</span></div>
+ <div><h3>${esc(d.title)}</h3><div class="place">${esc(d.date)} · ${esc(d.place)}</div>
+ <ul>${d.items.map((it,i)=>`<li class="${it.key?'key':''} ${it.opt?'opt':''}"><time>${esc(it.t)}${it.z?`<small>${it.z}</small>`:''}</time><div>${esc(it.txt)}${it.a?` <button class="sm" type="button" data-d="${d.n}" data-i="${i}">+ Kalender</button>`:''}</div></li>`).join('')}</ul>
+ ${d.warn?`<div class="warn"><h4>Penting</h4><ul>${d.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}
+ ${d.meal?'<div class="meal">Makan: pagi, siang, malam</div>':''}</div></article>`).join('');
+
+// route picture
+{
+ const stops=[['Palembang','17 Des'],['Jakarta','17–19 Des'],['Jeddah','19 Des'],['Madinah','19–23 Des'],['Mekkah','23–27 Des'],['Jeddah','27 Des'],['Jakarta','28 Des']];
+ const xs=stops.map((_,i)=>62+i*86);
+ let p=`<path d="M${xs[0]} 75 ${xs.slice(1).map((x,i)=>`Q ${(x+xs[i])/2} ${i%2?95:55} ${x} 75`).join(' ')}" fill="none" stroke="var(--teal)" stroke-width="3" stroke-dasharray="7 6"/>`;
+ p+=stops.map(([n,d],i)=>`<circle cx="${xs[i]}" cy="75" r="${i===3||i===4?11:7}" fill="${i===3||i===4?'var(--red)':'var(--teal)'}" stroke="var(--sand)" stroke-width="3"/><text x="${xs[i]}" y="${i%2?118:26}" text-anchor="middle">${esc(n)}</text><text class="d" x="${xs[i]}" y="${i%2?138:46}" text-anchor="middle">${esc(d)}</text>`).join('');
+ p+=`<g transform="translate(${(xs[0]+xs[1])/2-10} 58) rotate(10)"><path d="M0 6 L20 6 L24 4 L24 8 L20 6 M8 6 L4 0 M8 6 L4 12 M18 6 L16 2 M18 6 L16 10" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>`;
+ $('rt').innerHTML=p;
+}
+
+// countdown + current day highlight
+const keys=days.flatMap(d=>d.items.filter(it=>it.a).map(it=>({at:new Date(it.a).getTime(),it,d})));
+function tick(){
+ const now=Date.now(),nx=keys.find(k=>k.at>now);
+ if(nx){const s=Math.floor((nx.at-now)/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+  $('cd').textContent=d>0?`${d} hari ${h} jam`:`${pad(h)}:${pad(m)}:${pad(s%60)}`;$('cdl').textContent=`lagi: ${nx.it.txt.split(/[,.(]/)[0].trim()} (${nx.d.date.split(', ')[1]}, ${nx.it.t} ${nx.it.z})`;}
+ else{$('cd').textContent='Selesai';$('cdl').textContent='perjalanan telah selesai';}
+ const ld=new Date(),key=ld.getFullYear()*10000+(ld.getMonth()+1)*100+ld.getDate();
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('now',key===20261218+(+a.dataset.n)));
+}
+tick();setInterval(tick,1000);
+
+// ICS
+const ie=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+const u=d=>d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+'00Z';
+function ev(d,it,i){
+ const s=new Date(it.a),e=new Date(s.getTime()+30*60000);
+ const title=it.txt.split(/[,.(]/)[0].trim();
+ return ['BEGIN:VEVENT',`UID:umroh-${d.n}-${i}@jadwal`,'DTSTAMP:'+u(new Date()),'DTSTART:'+u(s),'DTEND:'+u(e),
+  'SUMMARY:'+ie('Umroh: '+title),'DESCRIPTION:'+ie(`Hari ${d.n} - ${d.place}\n${it.t} ${it.z}: ${it.txt}`),'LOCATION:'+ie(d.place),
+  ...it.al.flatMap(m=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ie(title),'TRIGGER:'+(m?'-PT'+m+'M':'PT0M'),'END:VALARM']),'END:VEVENT'];
+}
+const fold=l=>{let o='';while(l.length>70){o+=l.slice(0,70)+'\r\n ';l=l.slice(70)}return o+l};
+const cal=list=>['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Jadwal Umroh//ID','CALSCALE:GREGORIAN','METHOD:PUBLISH',...list.flatMap(([d,it,i])=>ev(d,it,i)),'END:VCALENDAR'].map(fold).join('\r\n')+'\r\n';
+async function send(list,name){
+ const dl=await claude.use('downloads').catch(()=>null);
+ if(!dl){$('msg').textContent='Unduhan tidak tersedia di tampilan ini. Buka halaman di aplikasi Claude atau claude.ai.';return}
+ try{await dl.save({filename:name,data:new Blob([cal(list)],{type:'text/calendar'})});$('msg').textContent='File tersimpan. Buka file .ics di iPhone, lalu pilih "Tambahkan Semua".';}
+ catch(e){$('msg').textContent='File tidak disimpan.';}
+}
+$('all').addEventListener('click',()=>send(days.flatMap(d=>d.items.map((it,i)=>[d,it,i]).filter(x=>x[1].a)),'jadwal-umroh.ics'));
+$('days').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const d=days.find(x=>x.n==b.dataset.d),i=+b.dataset.i;
+ send([[d,d.items[i],i]],`umroh-hari-${d.n}.ics`).then(()=>{const m=$('msg');b.after(Object.assign(document.createElement('div'),{className:'meal',textContent:m.textContent}))});});
+
+if(window.Android){
+ const old=$('all'),b=old.cloneNode(true);old.replaceWith(b);
+ b.textContent='Tes notifikasi (muncul dalam 5 detik)';
+ b.addEventListener('click',()=>{Android.test();$('msg').textContent='Tunggu 5 detik, notifikasi tes akan muncul.';});
+ const st=document.createElement('p');st.id='st';st.style.cssText='margin:12px 0 0;font-weight:600';b.parentNode.after(st);
+ window.refreshStatus=()=>{const n=+Android.status();st.innerHTML='';
+  if(!Android.notifOk()){st.textContent='Notifikasi masih mati. ';const k=document.createElement('button');k.className='sm';k.style.display='inline-block';k.textContent='Nyalakan notifikasi';k.onclick=()=>Android.openSettings();st.append(k);}
+  else st.textContent=(n?`✓ ${n} pengingat aktif di HP ini. Notifikasi tetap muncul walaupun aplikasi tertutup.`:'Semua jadwal sudah lewat.')+(Android.checked&&Android.checked()?` Jadwal dicek terakhir ${Android.checked()}.`:'');};
+ refreshStatus();
+ const css=document.createElement('style');css.textContent='li button.sm{display:none}';document.head.append(css);
+}
+}
+</script>
+</body>
+</html>
